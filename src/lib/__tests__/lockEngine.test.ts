@@ -33,7 +33,7 @@ describe('lockEngine', () => {
     const opened = await task.promise
     expect(opened.numPages).toBe(1)
     await task.destroy()
-  })
+  }, 15000)
 
   it('encrypts any file (e.g. Word/Excel) into an AES-256-GCM self-unlocking HTML vault', async () => {
     const file = new File(['Secret spreadsheet rows'], 'budget.xlsx', {

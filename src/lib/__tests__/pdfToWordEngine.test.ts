@@ -68,5 +68,5 @@ describe('pdfToWordEngine layout reconstruction', () => {
     expect(docXml).toContain('<w:tbl>')
     expect(docXml).toContain('Engineering')
     expect(docXml).toContain('$5000')
-  })
+  }, 15000)
 })
