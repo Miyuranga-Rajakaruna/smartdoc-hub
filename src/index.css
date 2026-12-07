@@ -148,6 +148,10 @@ body {
   place-items: center;
 }
 
+.brand__text {
+  text-align: left;
+}
+
 .brand__name {
   font-size: 1.08rem;
   font-weight: 700;
@@ -2144,5 +2148,207 @@ body {
   .connect-btn,
   [data-theme='dark'] .connect-btn {
     animation: none;
+  }
+}
+
+/* Mobile Responsive Redesign (Centered, Clean Header & Full-Width Polish) */
+@media (max-width: 720px) {
+  .topbar__inner {
+    position: relative;
+    justify-content: center;
+    min-height: 60px;
+    padding: 10px 54px;
+  }
+
+  .brand {
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .brand__logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+
+  .brand__sub,
+  .privacy-pill,
+  .topbar__privacy-btn,
+  .privacy-drawer {
+    display: none;
+  }
+
+  .topbar__actions {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .hub {
+    padding: 18px 14px 36px;
+    gap: 20px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 20px 16px;
+    gap: 18px;
+    text-align: center;
+  }
+
+  .hero__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero__title {
+    font-size: 1.55rem;
+  }
+
+  .hero__subtitle {
+    font-size: 0.92rem;
+  }
+
+  .hero__stats {
+    justify-content: center;
+  }
+
+  .hero__img {
+    max-width: 280px;
+  }
+
+  .quick-matcher {
+    padding: 16px 14px;
+    text-align: center;
+  }
+
+  .quick-matcher__side,
+  .quick-matcher__pills {
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hub-controls {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .category-tabs {
+    justify-content: center;
+  }
+
+  .search-box {
+    max-width: 100%;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .tool-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .tool-card {
+    align-items: center;
+    text-align: center;
+    padding: 18px 16px;
+  }
+
+  .trust-banner {
+    grid-template-columns: 1fr;
+    padding: 18px 16px;
+    text-align: center;
+    gap: 16px;
+  }
+
+  .trust-banner__img {
+    max-width: 240px;
+    margin: 0 auto;
+  }
+
+  .focused-workspace {
+    padding: 16px 14px 40px;
+  }
+
+  .focused-topbar {
+    justify-content: center;
+    text-align: center;
+    gap: 10px;
+  }
+
+  .tool-header {
+    text-align: center;
+  }
+
+  .tool-visual-banner {
+    justify-content: center;
+    text-align: center;
+    padding: 14px;
+    gap: 14px;
+  }
+
+  .tool-visual-banner__flow {
+    justify-content: center;
+  }
+
+  .card {
+    padding: 15px 14px;
+  }
+
+  .card__header {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .options-grid,
+  .mode-grid,
+  .pos-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .actions-row,
+  .btn-group {
+    justify-content: center;
+  }
+
+  .result-banner {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .result-banner__heading,
+  .result-banner__meta {
+    justify-content: center;
+  }
+
+  .next-chain {
+    text-align: center;
+  }
+
+  .next-chain__label,
+  .next-chain__chips {
+    justify-content: center;
+  }
+
+  .connect-bar {
+    padding: 0 14px;
+    margin-bottom: 20px;
+  }
+
+  .connect-card {
+    padding: 22px 16px;
+  }
+
+  .connect-dock {
+    gap: 10px;
+    padding: 10px 12px;
+  }
+
+  .footer__inner {
+    justify-content: center;
+    text-align: center;
   }
 }

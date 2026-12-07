@@ -450,7 +450,7 @@ export function App() {
             <div className="brand__logo">
               <ShieldCheck size={22} />
             </div>
-            <div style={{ textAlign: 'left' }}>
+            <div className="brand__text">
               <div className="brand__name">SmartDoc Hub</div>
               <div className="brand__sub">Smart, Private Office Document Studio</div>
             </div>
@@ -463,7 +463,7 @@ export function App() {
             </div>
             <button
               type="button"
-              className="btn btn--ghost btn--sm"
+              className="btn btn--ghost btn--sm topbar__privacy-btn"
               onClick={() => setShowPrivacyNote((v) => !v)}
               aria-expanded={showPrivacyNote}
             >
@@ -472,7 +472,7 @@ export function App() {
             </button>
             <button
               type="button"
-              className="btn btn--icon"
+              className="btn btn--icon theme-toggle-btn"
               onClick={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
               aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
               title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
