@@ -3,11 +3,19 @@ import * as pdfjsLib from 'pdfjs-dist'
 import { describe, expect, it } from 'vitest'
 import { lockAnyFileToSelfUnlockHtml, lockPdfWithPassword } from '../lockEngine'
 
-// Node <25 polyfill for pdfjs-dist v6 encrypted PDF parsing in Vitest
+// Node <25 polyfills for pdfjs-dist v6 in Vitest
 const u8Proto = Uint8Array.prototype as Uint8Array & { toHex?: () => string }
 if (typeof u8Proto.toHex !== 'function') {
   u8Proto.toHex = function () {
     return Array.from(this, (b) => b.toString(16).padStart(2, '0')).join('')
+  }
+}
+const promiseCtor = Promise as unknown as {
+  try?: <T>(fn: (...args: unknown[]) => T, ...args: unknown[]) => Promise<T>
+}
+if (typeof promiseCtor.try !== 'function') {
+  promiseCtor.try = function (fn, ...args) {
+    return new Promise((resolve) => resolve(fn(...args)))
   }
 }
 
