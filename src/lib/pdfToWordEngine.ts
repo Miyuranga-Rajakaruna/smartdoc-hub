@@ -855,7 +855,11 @@ export async function extractStructuredPdfPages(
 ): Promise<StructuredPdfPage[]> {
   ensurePdfWorker()
   const bytes = await readFileBytes(file)
-  const loadingTask = pdfjsLib.getDocument({ data: bytes.slice() })
+  const loadingTask = pdfjsLib.getDocument({
+    data: bytes.slice(),
+    disableFontFace: true,
+    verbosity: 0,
+  })
   const pdf = await loadingTask.promise
 
   try {
@@ -1092,7 +1096,11 @@ export async function pdfToExactVisualDocxBlob(
 ): Promise<Blob> {
   ensurePdfWorker()
   const bytes = await readFileBytes(file)
-  const loadingTask = pdfjsLib.getDocument({ data: bytes.slice() })
+  const loadingTask = pdfjsLib.getDocument({
+    data: bytes.slice(),
+    disableFontFace: true,
+    verbosity: 0,
+  })
   const pdf = await loadingTask.promise
   const zip = new JSZip()
 
