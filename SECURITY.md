@@ -2,7 +2,7 @@
 
 ## Local-Only Processing Guarantee
 
-ZeroTrace PDF processes all PDFs and images strictly in client-side browser memory (`ArrayBuffer`, `Uint8Array`, `<canvas>`, and local Web Workers). No files are ever uploaded to any server.
+SmartDoc Hub processes all documents and images strictly in client-side browser memory (`ArrayBuffer`, `Uint8Array`, `<canvas>`, Web Crypto, and local Web Workers). No files are ever uploaded to any server.
 
 ## Reporting a Vulnerability
 

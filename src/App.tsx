@@ -554,7 +554,7 @@ export function App() {
               <div className="blur-backdrop" aria-hidden="true" />
               <img
                 src={heroToolkitImg}
-                alt="ZeroTrace PDF studio illustration with floating documents and security shield"
+                alt="SmartDoc Hub studio illustration with floating documents and security shield"
                 className="hero__img"
               />
             </div>

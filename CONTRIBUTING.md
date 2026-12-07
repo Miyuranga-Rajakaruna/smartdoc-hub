@@ -1,10 +1,10 @@
-# Contributing to ZeroTrace PDF
+# Contributing to SmartDoc Hub
 
 Thank you for helping make privacy-first document tools free and accessible to everyone!
 
 ## Privacy & Security First Rule
 
-ZeroTrace PDF must **never** transmit user files, filenames, metadata, or telemetry over the network. Any PR that adds external analytics, third-party CDN script/worker loads, or remote API calls for document processing will be rejected.
+SmartDoc Hub must **never** transmit user files, filenames, metadata, or telemetry over the network. Any PR that adds external analytics, third-party CDN script/worker loads, or remote API calls for document processing will be rejected.
 
 ## Development Setup
 
