@@ -1,7 +1,6 @@
 import JSZip from 'jszip'
 import { degrees, PDFDocument, rgb, StandardFonts } from 'pdf-lib'
 import * as pdfjsLib from 'pdfjs-dist'
-import pdfWorkerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
 import {
   getExtension,
   hexToRgbNormalized,
@@ -11,6 +10,7 @@ import {
 } from './format'
 import { canvasToBlob, extensionForMime, isPdfFile, renderBlobToCanvas } from './imageEngine'
 import { clearPdfDocumentMetadata } from './metadata'
+import { ensurePdfWorker } from './pdfWorker'
 import type {
   ImageToPdfOptions,
   NormalizedRect,
@@ -21,14 +21,6 @@ import type {
   SignaturePlacement,
   WatermarkOptions,
 } from './types'
-
-let workerConfigured = false
-function ensurePdfWorker(): void {
-  if (!workerConfigured) {
-    pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl
-    workerConfigured = true
-  }
-}
 
 export async function getPdfPageCount(bytes: Uint8Array): Promise<number> {
   const doc = await PDFDocument.load(bytes, {

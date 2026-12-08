@@ -1,16 +1,8 @@
 import JSZip from 'jszip'
 import * as pdfjsLib from 'pdfjs-dist'
-import pdfWorkerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
 import { readFileBytes } from './format'
 import { canvasToBlob } from './imageEngine'
-
-let workerConfigured = false
-function ensurePdfWorker(): void {
-  if (!workerConfigured && typeof window !== 'undefined') {
-    pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl
-    workerConfigured = true
-  }
-}
+import { ensurePdfWorker } from './pdfWorker'
 
 export interface PositionedRun {
   x: number

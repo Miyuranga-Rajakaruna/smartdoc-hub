@@ -8,19 +8,11 @@ import {
   StandardFonts,
 } from 'pdf-lib'
 import * as pdfjsLib from 'pdfjs-dist'
-import pdfWorkerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
 import { hexToRgbNormalized, readFileBytes, stripExtension } from './format'
 import { canvasToBlob } from './imageEngine'
 import { clearPdfDocumentMetadata } from './metadata'
+import { ensurePdfWorker } from './pdfWorker'
 import type { ProcessedArtifact } from './types'
-
-let workerConfigured = false
-function ensurePdfWorker(): void {
-  if (!workerConfigured) {
-    pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl
-    workerConfigured = true
-  }
-}
 
 export type PdfAnnotation =
   | {
